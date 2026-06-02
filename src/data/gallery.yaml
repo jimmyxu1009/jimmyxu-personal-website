@@ -1,0 +1,22 @@
+- id: gufeng
+  title: "古风"
+  description: "古风风格 AI 图片作品"
+  cover: ""
+  images:
+    - src: "/image/古风/1.png"
+      alt: "古风 1"
+      description: ""
+    - src: "/image/古风/2.png"
+      alt: "古风 2"
+      description: ""
+    - src: "/image/古风/3.png"
+      alt: "古风 3"
+      description: ""
+    - src: "/image/古风/4.png"
+      alt: "古风 4"
+      description: ""
+- id: game
+  title: "游戏"
+  description: "游戏风格 AI 图片作品"
+  cover: ""
+  images: []

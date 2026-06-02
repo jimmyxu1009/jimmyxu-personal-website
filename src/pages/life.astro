@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Icon } from "astro-icon/components";
+import Showcase from "@/components/mdx/Showcase.astro";
+import { loadFriends } from "@/lib/load-friends";
+import FriendsEditPage from "@/components/write/FriendsEditPage";
+
+const friends = loadFriends();
+
+const sites = [
+  { name: "Jimmyxu", url: "https://www.jimmyxu1009.com" }
+];
+---
+
+<BaseLayout title="Life" isIndexed={false}>
+  <FriendsEditPage client:only="react" initialFriends={friends} />
+
+</BaseLayout>

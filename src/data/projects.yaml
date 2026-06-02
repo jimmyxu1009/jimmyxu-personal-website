@@ -1,0 +1,50 @@
+- name: AIGC 作品集
+  avatar: /image/古风/1.png
+  description: 用 prompt 制作的 AI 图像生成作品展示，包含古风东方、游戏美术、写实影像等方向。
+  url: https://jimmyxu1009.github.io/jimmyxu-works/
+  year: 2025
+  tags:
+    - AI
+    - 图片
+    - 展示
+    - AIGC
+    - 作品集
+  github: https://github.com/jimmyxu1009/jimmyxu-works
+  badge: 作品集
+- name: Video
+  avatar: "/video/1.png"
+  description: 用 prompt 制作的图片利用不同的分镜和动作画面生成的视频。
+  url: /project/video
+  year: 2025
+  tags:
+    - AI
+    - 视频
+    - 图片
+    - 展示
+    - 作品集
+    - 剪辑
+  badge: Video
+- name: Gemini Omni 视频评测
+  avatar: /projects/gemini-logo.png
+  description: 2026年5月20号 Gemini 发布新模型后的文生视频竞品评测，覆盖 5 大场景 14 个细分类，对比即梦、可灵、Gemini、快乐马四款产品。
+  url: https://jimmyxu1009.github.io/gemini-omni-video-eval/
+  year: 2026
+  tags:
+    - 评测
+    - Gemini
+    - 视频
+    - AI
+  github: https://github.com/jimmyxu1009/gemini-omni-video-eval
+  badge: 评测
+- name: DeepSeek VQA 评测
+  avatar: /projects/deepseek-logo.png
+  description: 2026年5月9号 Deepseek 灰度测试上线后的 VQA 竞品评测，评估意图分流与多模态回答质量。
+  url: https://jimmyxu1009.github.io/deepseekV4-vqa-eval/
+  year: 2026
+  tags:
+    - 评测
+    - DeepSeek
+    - 图片
+    - AI
+  github: https://github.com/jimmyxu1009/deepseekV4-vqa-eval
+  badge: 评测

@@ -1,0 +1,7 @@
+- id: works
+  title: "视频作品"
+  description: "在 B 站发布的视频"
+  videos:
+    - bvid: "BV1LhGU68EEZ"
+      title: "AI手搓游戏界面"
+      description: ""

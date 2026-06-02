@@ -1,0 +1,102 @@
+- title: 实用工具
+  items:
+    - name: 在线工具箱
+      avatar: /gallery/在线工具箱.png
+      description: 简单实用的免费在线工具
+      url: https://www.udtool.com
+      category: 实用工具
+      id: TOOL001
+      badge: 实用工具
+      badgeColor: sky
+
+- title: AI工具
+  items:
+    - name: DeepSeek
+      avatar: /gallery/deepseek.svg
+      description: DeepSeek 开放平台，AI 大模型 API 服务
+      url: https://platform.deepseek.com
+      category: AI工具
+      id: TOOL006
+      badge: AI工具
+      badgeColor: purple
+    - name: OpenRouter
+      avatar: /gallery/openrouter.png
+      description: 统一的 LLM 接口，聚合多种 AI 模型
+      url: https://openrouter.ai
+      category: AI工具
+      id: TOOL004
+      badge: AI工具
+      badgeColor: purple
+    - name: 推理时代
+      avatar: /gallery/aihubmix.png
+      description: 一站式多模型 AI 聚合平台（AIHubMix）
+      url: https://aihubmix.com
+      category: AI工具
+      id: TOOL005
+      badge: AI工具
+      badgeColor: purple
+
+- title: 视频生成工具
+  items:
+    - name: 即梦
+      avatar: /gallery/即梦.png
+      description: AI 图片与视频生成工具（字节跳动）
+      url: https://jimeng.jianying.com
+      category: 视频生成工具
+      id: TOOL002
+      badge: 视频
+      badgeColor: rose
+    - name: 可灵
+      avatar: /gallery/可灵.svg
+      description: 可灵 AI 视频生成（快手）
+      url: https://kling.kuaishou.com
+      category: 视频生成工具
+      id: TOOL003
+      badge: 视频
+      badgeColor: rose
+    - name: 有梦
+      avatar: /gallery/updream.png
+      description: AI 视频生成工具平台
+      url: https://www.updream.cn
+      category: 视频生成工具
+      id: TOOL009
+      badge: 视频
+      badgeColor: rose
+
+- title: 精选网站
+  items:
+    - name: Awwwards
+      avatar: /gallery/awwwards.png
+      description: 网页设计界奥斯卡，精选优秀获奖网站
+      url: https://www.awwwards.com/websites/winner_category_no-code/
+      category: 精选网站
+      id: SITE001
+      badge: 设计
+      badgeColor: sky
+
+- title: 开发
+  items:
+    - name: GitHub
+      avatar: /gallery/github.svg
+      description: 全球最大的代码托管平台，AI 驱动的开发者社区
+      url: https://github.com
+      category: 开发
+      id: DEV001
+      badge: 开发
+      badgeColor: emerald
+    - name: Cloudflare
+      avatar: /gallery/cloudflare.svg
+      description: 云安全和 CDN 服务，开发者基础设施平台
+      url: https://dash.cloudflare.com
+      category: 开发
+      id: DEV002
+      badge: 开发
+      badgeColor: emerald
+    - name: Vercel
+      avatar: /gallery/vercel.png
+      description: 现代化前端部署平台，云服务领导者
+      url: https://vercel.com
+      category: 开发
+      id: SITE002
+      badge: 开发
+      badgeColor: emerald

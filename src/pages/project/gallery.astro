@@ -1,0 +1,199 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Icon } from "astro-icon/components";
+import { loadGallery } from "@/lib/load-gallery";
+
+const albums = loadGallery();
+const totalImages = albums.reduce((sum, a) => sum + a.images.length, 0);
+---
+
+<BaseLayout title="作品集" isIndexed={false}>
+  <!-- 页面头部 -->
+  <div class="mb-8 animate-fade-in-up relative z-10">
+    <h1 class="text-3xl md:text-4xl font-bold mb-4 flex items-center gap-3">
+      <Icon name="lucide:image" class="text-primary" />
+      <span>作品集</span>
+    </h1>
+
+    <!-- 统计卡片 -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="stats shadow bg-base-100 border border-base-200">
+        <div class="stat p-4">
+          <div class="stat-figure text-primary">
+            <Icon name="lucide:folder-open" class="w-8 h-8" />
+          </div>
+          <div class="stat-title">相册</div>
+          <div class="stat-value text-primary">{albums.length}</div>
+          <div class="stat-desc">个</div>
+        </div>
+      </div>
+      <div class="stats shadow bg-base-100 border border-base-200">
+        <div class="stat p-4">
+          <div class="stat-figure text-secondary">
+            <Icon name="lucide:image" class="w-8 h-8" />
+          </div>
+          <div class="stat-title">作品</div>
+          <div class="stat-value text-secondary">{totalImages}</div>
+          <div class="stat-desc">张</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {
+    albums.length === 0 ? (
+      <div class="flex flex-col items-center justify-center py-20 text-base-content/50 animate-fade-in-up">
+        <Icon name="lucide:image-off" class="w-16 h-16 mb-4" />
+        <p class="text-lg mb-2">还没有作品</p>
+        <p class="text-sm">将图片放入 <code class="bg-base-200 px-2 py-0.5 rounded">public/gallery/</code> 目录下</p>
+      </div>
+    ) : (
+      <div class="space-y-12">
+        {
+          albums.map((album, albumIndex) => (
+            <section class="animate-fade-in-up" style={`animation-delay: ${albumIndex * 0.1}s`}>
+              <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-8 bg-primary rounded-full"></div>
+                <div>
+                  <h2 class="text-2xl font-bold">{album.title}</h2>
+                  {album.description && <p class="text-sm text-base-content/60 mt-1">{album.description}</p>}
+                </div>
+                <span class="ml-auto text-sm text-base-content/40">{album.images.length} 张</span>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+                {
+                  album.images.map((img, imgIndex) => (
+                    <button
+                      class="gallery-item group relative aspect-square overflow-hidden rounded-2xl bg-base-200 border border-base-200 hover:shadow-lg transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary"
+                      data-album-index={albumIndex}
+                      data-img-index={imgIndex}
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                      {img.alt && (
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                          <p class="text-white text-sm font-medium truncate">{img.alt}</p>
+                        </div>
+                      )}
+                    </button>
+                  ))
+                }
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    )
+  }
+
+  <div class="divider my-6 animate-fade-in-up" style="animation-delay: 0.1s;">
+    <Icon name="lucide:heart" class="w-12 h-12 text-primary/50" />
+  </div>
+</BaseLayout>
+
+<!-- Lightbox overlay -->
+<div id="lightbox-overlay" class="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-sm hidden items-center justify-center">
+  <button id="lightbox-close" class="absolute top-4 right-4 text-white/80 hover:text-white z-10 p-2">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M18 6L6 18M6 6l12 12"/>
+    </svg>
+  </button>
+
+  <div id="lightbox-info" class="absolute bottom-0 inset-x-0 p-6 bg-gradient-to-t from-black/60 to-transparent text-white text-center pointer-events-none">
+    <p id="lightbox-title" class="text-lg font-medium"></p>
+    <p id="lightbox-desc" class="text-sm text-white/70 mt-1"></p>
+    <p id="lightbox-counter" class="text-xs text-white/50 mt-1"></p>
+  </div>
+
+  <div class="max-w-[90vw] max-h-[85vh] flex items-center justify-center">
+    <img id="lightbox-image" class="max-w-full max-h-[85vh] object-contain rounded-lg select-none" src="" alt="" />
+  </div>
+
+  <button id="lightbox-prev" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-2">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+  </button>
+  <button id="lightbox-next" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-2">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9 18l6-6-6-6"/>
+    </svg>
+  </button>
+</div>
+
+<script define:vars={{ albums }} is:inline>
+  let currentAlbumIndex = 0;
+  let currentImageIndex = 0;
+
+  function getImages() {
+    return (albums[currentAlbumIndex] && albums[currentAlbumIndex].images) || [];
+  }
+
+  function openLightbox(albumIndex, imageIndex) {
+    currentAlbumIndex = albumIndex;
+    currentImageIndex = imageIndex;
+    updateLightbox();
+    document.getElementById('lightbox-overlay').classList.remove('hidden');
+    document.getElementById('lightbox-overlay').classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox-overlay').classList.add('hidden');
+    document.getElementById('lightbox-overlay').classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  function navigateLightbox(direction) {
+    const images = getImages();
+    if (images.length === 0) return;
+    currentImageIndex = (currentImageIndex + direction + images.length) % images.length;
+    updateLightbox();
+  }
+
+  function updateLightbox() {
+    const images = getImages();
+    const img = images[currentImageIndex];
+    if (!img) return;
+
+    document.getElementById('lightbox-image').src = img.src;
+    document.getElementById('lightbox-image').alt = img.alt || '';
+    document.getElementById('lightbox-title').textContent = img.alt || '';
+    document.getElementById('lightbox-desc').textContent = img.description || '';
+    document.getElementById('lightbox-counter').textContent = (currentImageIndex + 1) + ' / ' + images.length;
+  }
+
+  // Bind events after page load
+  document.addEventListener('astro:page-load', function () {
+    // Gallery item clicks
+    document.querySelectorAll('.gallery-item').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var albumIndex = parseInt(this.dataset.albumIndex);
+        var imgIndex = parseInt(this.dataset.imgIndex);
+        openLightbox(albumIndex, imgIndex);
+      });
+    });
+
+    // Lightbox controls
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-overlay').addEventListener('click', function (e) {
+      if (e.target === this) closeLightbox();
+    });
+    document.getElementById('lightbox-prev').addEventListener('click', function () { navigateLightbox(-1); });
+    document.getElementById('lightbox-next').addEventListener('click', function () { navigateLightbox(1); });
+  });
+
+  // Keyboard navigation (global)
+  document.addEventListener('keydown', function (e) {
+    var overlay = document.getElementById('lightbox-overlay');
+    if (overlay.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    if (e.key === 'ArrowRight') navigateLightbox(1);
+  });
+</script>

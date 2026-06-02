@@ -1,0 +1,204 @@
+site:
+  tab: Jimmyxu
+  title: Jimmyxu
+  title_type: image
+  description: 🌸 轻盈、优雅、纯净 —— 用文字与图片记录生活与创意
+  language: zh
+  favicon: /favicon.png
+  theme:
+    light: garden
+    dark: dracula
+    code: snazzy-light
+  date_format: ddd MMM DD YYYY
+  blog:
+    pageSize: 8
+  banner:
+    enableRandom: true
+    randomUrl: https://t.alcy.cc/ycy
+    randomCount: 5
+    height: 70vh
+    images:
+      - https://tc.alcy.cc/q/20250908/b2d656670551cb9ea6eda7b46b6c8ec0.webp
+  icp: 兮ICP备20270506号
+  pages:
+    home:
+      title: Jimmyxu
+      subtitle: 欲买桂花同载酒，终不似，少年游！
+      typewriterTexts:
+        - 🌸 欲买桂花同载酒，终不似，少年游！
+        - 🌸 花有重开日，人无再少年！
+        - 🌿 记录生活的点滴，分享美好的瞬间！
+        - 📚 纸上得来终觉浅，绝知此事要躬行！
+    life:
+      title: 生活
+      subtitle: 记录生活的点滴，分享每一个美好瞬间
+    about:
+      title: About Me
+      subtitle: 一个热爱生活与技术的普通人！
+    navigation:
+      title: 网站导航
+      subtitle: 收藏的常用网站和工具链接
+    anime:
+      title: 追番
+      subtitle: 记录和分享我喜欢的动漫作品
+    project:
+      title: Projects
+      subtitle: 展示一些个人搭建的项目，搬运工！
+    music:
+      title: Cloud Music
+      subtitle: 沉浸式享受音乐时光
+    write:
+      title: 写作
+      subtitle: 用文字记录生活，分享所思所想
+  meting:
+    server: netease
+    id: '17933567326'
+    br: '400'
+    trans: true
+  menu:
+    - id: write
+      text: 写作
+      href: /write
+      svg: material-symbols:edit-square-outline-rounded
+      target: _self
+    - id: anime
+      text: 追番
+      href: /anime
+      svg: material-symbols:movie-outline
+      target: _self
+    - id: navigation
+      text: 导航
+      href: /navigation
+      svg: material-symbols:explore-outline-rounded
+      target: _self
+    - id: music
+      text: 音乐
+      href: /music
+      svg: material-symbols:music-note-rounded
+      target: _self
+    - id: life
+      text: 生活
+      href: /life
+      svg: material-symbols:celebration-outline-rounded
+      target: _self
+    - id: project
+      text: 项目
+      href: /project
+      svg: material-symbols:code-blocks-outline
+      target: _self
+    - id: about
+      text: 关于
+      href: /about
+      svg: material-symbols:info-outline-rounded
+      target: _self
+  titleType: image
+anime:
+  bilibili:
+    uid: '296932992'
+  tmdb:
+    apiKey: ''
+    listId: ''
+music:
+  playlists:
+    - id: '17933567326'
+      name: 我的喜欢
+      server: netease
+    - id: '17964946766'
+      name: 陶喆
+      server: netease
+    - id: '17957187425'
+      name: 方大同
+      server: netease
+    - id: '17956985703'
+      name: G.E.M.邓紫棋
+      server: netease
+    - id: '17957136689'
+      name: 林俊杰
+      server: netease
+    - id: '17957661244'
+      name: 孙燕姿
+      server: netease
+github:
+  owner: jimmyxu1009
+  repo: Jimmyxu
+  branch: main
+  appId: 在部署端配置环境变量
+  encryptKey: wudishiduomejimo
+umami:
+  enable: false
+  baseUrl: https://umami.131714.xyz
+  shareId: jToXL5Z3hnA1gKUw
+  websiteId: 3f9afc6c-f0bd-4734-be15-6d053960d34d
+  timezone: Asia/Shanghai
+user:
+  name: Jimmyxu
+  description: Ciallo～(∠・ω<)⌒★
+  site: https://www.jimmyxu1009.com
+  avatar: /profile.png
+  title_image: /logo.png
+  sidebar:
+    social:
+      - href: https://github.com/jimmyxu1009
+        ariaLabel: Github
+        title: Github
+        svg: ri:github-line
+      - href: https://space.bilibili.com/296932992?spm_id_from=333.1387.0.0
+        ariaLabel: BiliBili
+        title: BiliBili
+        svg: ri:bilibili-line
+      - href: https://www.douyin.com/jingxuan
+        ariaLabel: Douyin
+        title: Douyin
+        svg: ri:tiktok-line
+      - href: https://weibo.com
+        title: Weibo
+        ariaLabel: Weibo
+        svg: ri:weibo-fill
+  footer:
+    social:
+      - href: https://github.com/jimmyxu1009
+        ariaLabel: Github
+        title: Github
+        svg: ri:github-line
+      - href: https://space.bilibili.com/296932992?spm_id_from=333.1387.0.0
+        ariaLabel: BiliBili
+        title: BiliBili
+        svg: ri:bilibili-line
+      - href: https://x.com
+        ariaLabel: X(twitter)
+        title: X(twitter)
+        svg: ri:twitter-line
+      - href: https://t.me
+        ariaLabel: Telegram
+        title: Telegram
+        svg: ri:telegram-line
+comments:
+  enable: true
+  type: twikoo
+  giscus:
+    repo: jimmyxu1009/comments
+    repoId: R_kgDOSdq_Sw
+    category: General
+    categoryId: DIC_kwDOSdq_S84C9EBI
+    mapping: pathname
+    lang: zh-CN
+    inputPosition: top
+    reactionsEnabled: '1'
+    emitMetadata: '0'
+    loading: lazy
+  waline:
+    serverURL: https://your-waline-server
+    lang: zh-CN
+    emoji:
+      - https://unpkg.com/@waline/emojis@1.1.0/weibo
+      - https://unpkg.com/@waline/emojis@1.1.0/bilibili
+    meta:
+      - nick
+      - mail
+      - link
+    requiredMeta: []
+    reaction: false
+    pageview: false
+  twikoo:
+    envId: https://twikoo.131714.xyz
+    lang: zh-CN

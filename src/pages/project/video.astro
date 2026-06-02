@@ -1,0 +1,180 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Icon } from "astro-icon/components";
+import { loadVideos } from "@/lib/load-video";
+
+const collections = loadVideos();
+
+interface BiliVideoInfo {
+  bvid: string
+  title: string
+  pic: string
+  play: number
+  danmaku: number
+  duration: string
+}
+
+// 从 B 站 API 获取视频元数据
+async function fetchVideoInfo(bvid: string): Promise<BiliVideoInfo | null> {
+  try {
+    const res = await fetch(
+      `https://api.bilibili.com/x/web-interface/view?bvid=${bvid}`,
+      {
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+          "Referer": "https://www.bilibili.com/",
+        },
+      }
+    );
+    const json: any = await res.json();
+    if (json.code === 0 && json.data) {
+      const d = json.data;
+      const durationMin = Math.floor((d.duration || 0) / 60);
+      const durationSec = (d.duration || 0) % 60;
+      return {
+        bvid: d.bvid,
+        title: d.title || "",
+        pic: (d.pic || "").replace("http://", "https://"),
+        play: d.stat?.view || 0,
+        danmaku: d.stat?.danmaku || 0,
+        duration: `${durationMin}:${String(durationSec).padStart(2, "0")}`,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+// 展平所有视频并并行拉取元数据
+const allVideos = collections.flatMap((c) => c.videos);
+const videoInfos = new Map<string, BiliVideoInfo>();
+
+if (allVideos.length > 0) {
+  const results = await Promise.allSettled(
+    allVideos.map((v) => fetchVideoInfo(v.bvid))
+  );
+  results.forEach((r, i) => {
+    if (r.status === "fulfilled" && r.value) {
+      videoInfos.set(r.value.bvid, r.value);
+    }
+  });
+}
+
+const totalCount = videoInfos.size;
+const hasError = allVideos.length > 0 && totalCount === 0;
+---
+
+<BaseLayout title="视频" isIndexed={false}>
+  <div class="mb-8 animate-fade-in-up relative z-10">
+    <h1 class="text-3xl md:text-4xl font-bold mb-4 flex items-center gap-3">
+      <Icon name="lucide:clapperboard" class="text-secondary" />
+      <span>视频</span>
+    </h1>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="stats shadow bg-base-100 border border-base-200">
+        <div class="stat p-4">
+          <div class="stat-figure text-secondary">
+            <Icon name="lucide:video" class="w-8 h-8" />
+          </div>
+          <div class="stat-title">视频</div>
+          <div class="stat-value text-secondary">{totalCount}</div>
+          <div class="stat-desc">个</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {
+    hasError ? (
+      <div class="flex flex-col items-center justify-center py-20 text-base-content/50 animate-fade-in-up">
+        <Icon name="lucide:video-off" class="w-16 h-16 mb-4" />
+        <p class="text-lg mb-2">获取视频信息失败</p>
+        <p class="text-sm">请检查 BVID 是否正确</p>
+      </div>
+    ) : totalCount === 0 ? (
+      <div class="flex flex-col items-center justify-center py-20 text-base-content/50 animate-fade-in-up">
+        <Icon name="lucide:video-off" class="w-16 h-16 mb-4" />
+        <p class="text-lg mb-2">还没有视频</p>
+        <p class="text-sm">在 <code class="bg-base-200 px-2 py-0.5 rounded">src/data/video.yaml</code> 中添加 BVID</p>
+      </div>
+    ) : (
+      <div class="space-y-12">
+        {
+          collections.map((col, colIndex) => {
+            const items = col.videos.filter((v) => videoInfos.has(v.bvid));
+            if (items.length === 0) return null;
+
+            return (
+              <section class="animate-fade-in-up" style={`animation-delay: ${colIndex * 0.1}s`}>
+                <div class="flex items-center gap-3 mb-6">
+                  <div class="w-1 h-8 bg-secondary rounded-full"></div>
+                  <div>
+                    <h2 class="text-2xl font-bold">{col.title}</h2>
+                    {col.description && <p class="text-sm text-base-content/60 mt-1">{col.description}</p>}
+                  </div>
+                  <span class="ml-auto text-sm text-base-content/40">{items.length} 个</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                  {items.map((item) => {
+                    const info = videoInfos.get(item.bvid)!;
+                    return (
+                      <a
+                        href={`https://www.bilibili.com/video/${item.bvid}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group block rounded-2xl bg-base-100 border border-base-200 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                      >
+                        <div class="relative aspect-video overflow-hidden bg-base-300">
+                          <img
+                            src={info.pic}
+                            alt={info.title}
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            loading="lazy"
+                            referrerpolicy="no-referrer"
+                          />
+                          <div class="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/50 transition-colors">
+                            <div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                              <svg class="w-6 h-6 text-gray-900 ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                          </div>
+                          <span class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-0.5 rounded font-medium">
+                            {info.duration}
+                          </span>
+                        </div>
+                        <div class="p-3">
+                          <h3 class="font-medium text-sm line-clamp-2 leading-relaxed group-hover:text-primary transition-colors">
+                            {info.title}
+                          </h3>
+                          {item.description && (
+                            <p class="text-xs text-base-content/50 mt-1 line-clamp-1">{item.description}</p>
+                          )}
+                          <div class="flex items-center gap-3 mt-2 text-xs text-base-content/50">
+                            <span class="flex items-center gap-1">
+                              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v2H6V2zM4 6h16v2H4V6zm-1 4h18v12H3V10zm16 10H5V14h14v6z"/></svg>
+                              {info.play.toLocaleString()}
+                            </span>
+                            <span class="flex items-center gap-1">
+                              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                              {info.danmaku}
+                            </span>
+                          </div>
+                        </div>
+                      </a>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })
+        }
+      </div>
+    )
+  }
+
+  <div class="divider my-6 animate-fade-in-up" style="animation-delay: 0.1s;">
+    <Icon name="lucide:heart" class="w-12 h-12 text-primary/50" />
+  </div>
+</BaseLayout>
